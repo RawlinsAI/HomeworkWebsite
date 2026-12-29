@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawlins PSHCE | Year 7 pilot</title>
+<meta name="description" content="Rawlins Academy PSHCE homework and revision. Learn, practise and apply. Progress is saved only on this device.">
+<link rel="icon" href="assets/rawlins-emblem.png">
+<link rel="stylesheet" href="css/app.css">
+<script>
+/* Apply display settings before the page draws, so it doesn't flash. */
+(function(){try{var s=JSON.parse(localStorage.getItem("rawlins-pshce-settings")||"{}"),r=document.documentElement,
+v=r.getAttribute("data-theme"),dark=s.theme==="dark"||(s.theme!=="light"&&(v==="dark"||(v!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)));
+r.classList.toggle("dark",dark);r.classList.toggle("hc",s.contrast==="high");if(s.text==="l")r.classList.add("t-l");if(s.text==="xl")r.classList.add("t-xl");if(s.motion==="reduce")r.classList.add("rm");}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to main content</a>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<header class="top">
+ <div class="wrap">
+  <button class="brand" data-act="home" aria-label="Rawlins PSHCE home">
+   <img src="assets/rawlins-emblem.png" alt="" width="54" height="54">
+   <span><b>Rawlins PSHCE</b><span>Learn · Practise · Apply</span></span>
+  </button>
+  <button class="hbtn" id="yearBtn" data-act="pick" hidden></button>
+  <button class="hbtn" data-act="settings" aria-label="Settings: text size, contrast, dark mode, read aloud"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Settings</span></button>
+ </div>
+</header>
+
+<main id="app" tabindex="-1"><div class="wrap"><p>Loading…</p></div></main>
+
+<footer>
+ <div class="wrap">
+  <div class="row">
+   <p style="flex:1 1 320px;margin:0">Your progress is saved only in this browser on this device. Nothing you type is saved or sent anywhere, and the site does not collect names or email addresses. Your teacher can't see your results. Questions are based on the Rawlins PSHCE knowledge organisers.</p>
+   <button class="btn sm ghost" data-act="settings">Settings</button>
+   <button class="btn sm ghost" data-act="clear">Clear my progress</button>
+   <button class="btn sm ghost" data-act="clearall">Shared device? Remove everything</button>
+  </div>
+ </div>
+</footer>
+
+<!-- Knowledge organiser viewer -->
+<dialog id="kov" aria-labelledby="kot">
+ <div class="kh">
+  <h2 id="kot"></h2>
+  <button class="kbtn gold" id="kback" hidden>Back to quiz</button>
+  <button class="kbtn" id="kclose" aria-label="Close the knowledge organiser"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button>
+ </div>
+ <div class="ktools" id="ktools"></div>
+ <div class="khint" id="khint" hidden></div>
+ <div class="kb" id="kb" tabindex="0" role="region" aria-label="Knowledge organiser image. Use the arrow keys to scroll when zoomed in."><div class="stage" id="stage"><img id="ki" alt="" width="1536" height="1024"><div class="ovl" id="ovl"></div></div></div>
+ <div class="kfoot" id="kfoot"></div>
+</dialog>
+
+<dialog id="settings" class="mdl" aria-labelledby="sett"></dialog>
+<dialog id="confirm" class="mdl" aria-labelledby="cft"></dialog>
+<div class="tts" id="tts" hidden role="region" aria-label="Read aloud controls"><span id="ttsl">Reading aloud</span><button id="ttsp" aria-label="Pause">Pause</button><button id="ttss" aria-label="Stop reading">Stop</button></div>
+
+<!-- Content: one file per year group, plus the organiser section maps. Add new files here. -->
+<script src="js/core.js"></script>
+<script src="data/access.js"></script>
+<script src="data/sections.js"></script>
+<script src="data/y7.js"></script>
+<script src="data/homework.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

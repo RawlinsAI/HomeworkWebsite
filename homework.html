@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rawlins PSHCE homework</title>
+<meta name="robots" content="noindex">
+<script>
+/* Links from the earlier Year 7 pilot (homework.html?task=change, rights or information) now open the
+   matching task on the main site. Any other link goes to the home page. */
+(function(){
+  var map = {change:"7A03", rights:"7A04", information:"7A05"}, q = new URLSearchParams(location.search);
+  var code = q.get("hw") || map[(q.get("task") || "").toLowerCase()] || "";
+  location.replace("index.html" + (code ? "?hw=" + encodeURIComponent(code) : ""));
+})();
+</script>
+</head>
+<body>
+<p>Opening your homework. If nothing happens, <a href="index.html">go to Rawlins PSHCE</a>.</p>
+</body>
+</html>
