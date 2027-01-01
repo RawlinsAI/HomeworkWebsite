@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Rawlins PSHCE | Year 7 pilot</title>
 <meta name="description" content="Rawlins Academy PSHCE homework and revision. Learn, practise and apply. Progress is saved only on this device.">
 <link rel="icon" href="assets/rawlins-emblem.png">
@@ -11,7 +12,7 @@
 /* Apply display settings before the page draws, so it doesn't flash. */
 (function(){try{var s=JSON.parse(localStorage.getItem("rawlins-pshce-settings")||"{}"),r=document.documentElement,
 v=r.getAttribute("data-theme"),dark=s.theme==="dark"||(s.theme!=="light"&&(v==="dark"||(v!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)));
-r.classList.toggle("dark",dark);r.classList.toggle("hc",s.contrast==="high");if(s.text==="l")r.classList.add("t-l");if(s.text==="xl")r.classList.add("t-xl");if(s.motion==="reduce")r.classList.add("rm");}catch(e){}})();
+r.classList.toggle("dark",dark);r.classList.toggle("hc",s.contrast==="high");if(s.text==="l")r.classList.add("t-l");if(s.text==="xl")r.classList.add("t-xl");if(s.text==="xxl")r.classList.add("t-xxl");if(s.motion==="reduce")r.classList.add("rm");}catch(e){}})();
 </script>
 </head>
 <body>
@@ -21,24 +22,36 @@ r.classList.toggle("dark",dark);r.classList.toggle("hc",s.contrast==="high");if(
 <header class="top">
  <div class="wrap">
   <button class="brand" data-act="home" aria-label="Rawlins PSHCE home">
-   <img src="assets/rawlins-emblem.png" alt="" width="54" height="54">
-   <span><b>Rawlins PSHCE</b><span>Learn · Practise · Apply</span></span>
+   <img src="assets/rawlins-emblem.png" alt="" width="44" height="44">
+   <span><b>Rawlins PSHCE</b><span class="motto">Work Hard · Be Kind · Belong</span></span>
   </button>
-  <button class="hbtn" id="yearBtn" data-act="pick" hidden></button>
-  <button class="hbtn" data-act="settings" aria-label="Settings: text size, contrast, dark mode, read aloud"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Settings</span></button>
+  <nav class="nav" id="nav" aria-label="Main"><ul>
+   <li><button class="navb" data-act="home" data-nav="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg><span>Home</span></button></li>
+   <li><button class="navb" data-act="hwhub" data-nav="homework"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 10h6M9 14h6M9 18h3"/></svg><span>Homework</span></button></li>
+   <li><button class="navb" data-act="revise" data-nav="revise"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.3 6.4L3 16M3 21v-5h5"/></svg><span>Revise</span></button></li>
+   <li><button class="navb" data-act="progress" data-nav="progress"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/><path d="m14 9 2.5 2L21 6"/></svg><span>My progress</span></button></li>
+  </ul></nav>
+  <div class="tools">
+   <button class="hbtn" id="yearBtn" data-act="pick" hidden></button>
+   <button class="hbtn helpb" data-act="help"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 9 5.1C19 15.6 12 20 12 20z"/></svg><span>Get help</span></button>
+   <button class="hbtn" data-act="settings" aria-label="Settings: text size, contrast, dark mode, read aloud"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl">Settings</span></button>
+  </div>
  </div>
+ <div class="rule" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </header>
 
 <main id="app" tabindex="-1"><div class="wrap"><p>Loading…</p></div></main>
 
 <footer>
  <div class="wrap">
-  <div class="row">
-   <p style="flex:1 1 320px;margin:0">Your progress is saved only in this browser on this device. Nothing you type is saved or sent anywhere, and the site does not collect names or email addresses. Your teacher can't see your results. Questions are based on the Rawlins PSHCE knowledge organisers.</p>
-   <button class="btn sm ghost" data-act="settings">Settings</button>
-   <button class="btn sm ghost" data-act="clear">Clear my progress</button>
-   <button class="btn sm ghost" data-act="clearall">Shared device? Remove everything</button>
+  <p><strong>Saved only on this device.</strong> Your progress stays in this browser. Nothing you type is saved or sent anywhere, and the site does not collect names or email addresses. Your teacher can't see your results.</p>
+  <div class="frow">
+   <button class="link" data-act="help">Get help</button>
+   <button class="link" data-act="settings">Settings</button>
+   <button class="link" data-act="clear">Clear my progress</button>
+   <button class="link" data-act="clearall">Shared device? Remove everything</button>
   </div>
+  <p class="fmotto">Work Hard · Be Kind · Belong</p>
  </div>
 </footer>
 
@@ -46,25 +59,33 @@ r.classList.toggle("dark",dark);r.classList.toggle("hc",s.contrast==="high");if(
 <dialog id="kov" aria-labelledby="kot">
  <div class="kh">
   <h2 id="kot"></h2>
-  <button class="kbtn gold" id="kback" hidden>Back to quiz</button>
+  <button class="kbtn gold" id="kback" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to question</button>
   <button class="kbtn" id="kclose" aria-label="Close the knowledge organiser"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button>
  </div>
  <div class="ktools" id="ktools"></div>
  <div class="khint" id="khint" hidden></div>
- <div class="kb" id="kb" tabindex="0" role="region" aria-label="Knowledge organiser image. Use the arrow keys to scroll when zoomed in."><div class="stage" id="stage"><img id="ki" alt="" width="1536" height="1024"><div class="ovl" id="ovl"></div></div></div>
+ <div class="kb" id="kb" tabindex="0" role="region" aria-label="Knowledge organiser image. Use the arrow keys to move around, plus and minus to zoom, and 0 to fit the width."><div class="stage" id="stage"><img id="ki" alt="" width="1536" height="1024"><div class="ovl" id="ovl"></div></div></div>
  <div class="kfoot" id="kfoot"></div>
+ <div class="kzoom" id="kzoom" role="group" aria-label="Zoom">
+  <button class="tb" data-ko="zout" aria-label="Zoom out"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg></button><output class="zl" id="zl" aria-live="polite">100%</output><button class="tb" data-ko="zin" aria-label="Zoom in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg></button>
+  <button class="tb" data-ko="fit" aria-label="Fit to width and reset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14M21 5v14M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/></svg><span>Fit</span></button>
+  <button class="tb" data-ko="full" aria-label="Full screen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+ </div>
 </dialog>
 
 <dialog id="settings" class="mdl" aria-labelledby="sett"></dialog>
+<dialog id="help" class="mdl" aria-labelledby="sup"></dialog>
 <dialog id="confirm" class="mdl" aria-labelledby="cft"></dialog>
 <div class="tts" id="tts" hidden role="region" aria-label="Read aloud controls"><span id="ttsl">Reading aloud</span><button id="ttsp" aria-label="Pause">Pause</button><button id="ttss" aria-label="Stop reading">Stop</button></div>
 
 <!-- Content: one file per year group, plus the organiser section maps. Add new files here. -->
 <script src="js/core.js"></script>
+<script src="js/adapt.js"></script>
 <script src="data/access.js"></script>
 <script src="data/sections.js"></script>
 <script src="data/y7.js"></script>
 <script src="data/homework.js"></script>
+<script src="data/adapt.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
